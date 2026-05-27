@@ -1,0 +1,1845 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>伊犁深度游 · 6天完全攻略</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&amp;family=Noto+Sans+SC:wght@300;400;500&amp;display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --ink: #1a1a18;
+    --parchment: #f5f0e8;
+    --cream: #faf7f2;
+    --forest: #2d5a3d;
+    --moss: #4a7c5f;
+    --sage: #8aab94;
+    --mist: #c8ddd0;
+    --snow: #eef4f0;
+    --gold: #b8860b;
+    --amber: #d4a017;
+    --sand: #e8d5a3;
+    --sky: #5b8fa8;
+    --glacier: #a8c8d8;
+    --red: #c0392b;
+    --red-light: #fdecea;
+    --warn: #e67e22;
+    --warn-light: #fef5ec;
+    --tip: #2980b9;
+    --tip-light: #eaf4fb;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans SC', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    position: relative;
+    background: linear-gradient(160deg, #1a3028 0%, #2d5a3d 40%, #3d7a5a 70%, #5b8fa8 100%);
+    color: white;
+    padding: 80px 40px 60px;
+    overflow: hidden;
+    text-align: center;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 80%, rgba(184,134,11,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 20%, rgba(91,143,168,0.2) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .hero-mountains {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 80px; opacity: 0.15;
+    background:
+      polygon(0 100%, 8% 40%, 15% 60%, 22% 20%, 30% 50%, 38% 15%, 46% 45%, 54% 10%, 62% 40%, 70% 25%, 78% 55%, 86% 30%, 94% 50%, 100% 20%, 100% 100%);
+    clip-path: polygon(0 100%, 5% 55%, 12% 70%, 20% 30%, 28% 58%, 36% 18%, 44% 50%, 52% 12%, 60% 45%, 68% 28%, 76% 55%, 84% 32%, 92% 48%, 100% 22%, 100% 100%);
+    background: white;
+  }
+  .hero-badge {
+    display: inline-block;
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 20px;
+    padding: 4px 16px;
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 20px;
+    font-family: 'Noto Serif SC', serif;
+  }
+  .hero h1 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 700;
+    letter-spacing: 4px;
+    line-height: 1.2;
+    margin-bottom: 16px;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  }
+  .hero-sub {
+    font-size: 15px;
+    color: rgba(255,255,255,0.75);
+    letter-spacing: 1px;
+    margin-bottom: 40px;
+  }
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+  .stat {
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--sand);
+    display: block;
+  }
+  .stat-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 1px;
+  }
+
+  /* ─── LAYOUT ─── */
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ─── SECTION TITLES ─── */
+  .section-header {
+    padding: 48px 0 24px;
+    text-align: center;
+  }
+  .section-header h2 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 22px;
+    color: var(--forest);
+    letter-spacing: 3px;
+  }
+  .section-line {
+    width: 40px;
+    height: 2px;
+    background: var(--amber);
+    margin: 10px auto 0;
+  }
+
+  /* ─── OVERVIEW CARDS ─── */
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+  .ov-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    border-left: 3px solid var(--moss);
+    box-shadow: 0 2px 12px rgba(45,90,61,0.08);
+  }
+  .ov-card h4 {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--sage);
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+  .ov-card p {
+    font-size: 14px;
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .ov-card strong {
+    color: var(--forest);
+    font-weight: 600;
+  }
+
+  /* ─── TIMELINE ─── */
+  .timeline { position: relative; padding-bottom: 40px; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 50px;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--mist), transparent);
+  }
+
+  .day-block {
+    position: relative;
+    margin-bottom: 48px;
+    animation: fadeIn 0.5s ease both;
+  }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+  .day-marker {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100px;
+    text-align: center;
+  }
+  .day-num {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--forest);
+    color: white;
+    font-family: 'Noto Serif SC', serif;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    line-height: 1.2;
+    box-shadow: 0 4px 16px rgba(45,90,61,0.3);
+    margin: 0 auto;
+    letter-spacing: 0;
+  }
+  .day-num span { font-size: 10px; font-weight: 400; opacity: 0.8; }
+  .day-num.day0 { background: var(--sky); }
+  .day-num.day6 { background: var(--gold); }
+
+  .day-content {
+    margin-left: 120px;
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 3px 20px rgba(0,0,0,0.07);
+    border: 1px solid rgba(45,90,61,0.08);
+  }
+
+  .day-header {
+    background: linear-gradient(135deg, var(--forest), var(--moss));
+    color: white;
+    padding: 20px 28px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .day-header.sky-bg { background: linear-gradient(135deg, #3a7a9c, var(--sky)); }
+  .day-header.gold-bg { background: linear-gradient(135deg, var(--gold), #c8960c); }
+  .day-header.special { background: linear-gradient(135deg, #3a5a8c, #5b6fa8); }
+
+  .day-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+  .day-subtitle {
+    font-size: 12px;
+    opacity: 0.75;
+    margin-top: 4px;
+    letter-spacing: 0.5px;
+  }
+  .day-meta {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .meta-tag {
+    background: rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 3px 12px;
+    font-size: 12px;
+    backdrop-filter: blur(4px);
+  }
+
+  .day-body { padding: 24px 28px; }
+
+  /* ─── ROUTE BAR ─── */
+  .route-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    background: var(--snow);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    border: 1px solid var(--mist);
+  }
+  .route-stop {
+    font-weight: 600;
+    color: var(--forest);
+  }
+  .route-arrow {
+    color: var(--sage);
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+  }
+
+  /* ─── SCHEDULE ─── */
+  .schedule { margin-bottom: 20px; }
+  .schedule-item {
+    display: flex;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid #f0f0ec;
+  }
+  .schedule-item:last-child { border-bottom: none; }
+  .sch-time {
+    font-size: 12px;
+    color: var(--sky);
+    font-weight: 600;
+    min-width: 70px;
+    padding-top: 2px;
+    letter-spacing: 0.5px;
+    font-family: 'Noto Serif SC', serif;
+  }
+  .sch-text { font-size: 14px; line-height: 1.7; color: #333; }
+  .sch-text strong { color: var(--forest); }
+  .sch-emoji { margin-right: 4px; }
+
+  /* ─── CARDS GRID ─── */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .info-card {
+    border-radius: 10px;
+    padding: 16px;
+    font-size: 13.5px;
+    line-height: 1.7;
+  }
+  .info-card h5 {
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .card-stay { background: var(--snow); border: 1px solid var(--mist); }
+  .card-stay h5 { color: var(--forest); }
+  .card-food { background: #fff8f0; border: 1px solid #f0dfc0; }
+  .card-food h5 { color: #8a5a10; }
+  .card-ticket { background: #f0f4ff; border: 1px solid #c8d4f0; }
+  .card-ticket h5 { color: #3a5a90; }
+
+  /* ─── NOTICE BOXES ─── */
+  .notices { display: flex; flex-direction: column; gap: 10px; margin-bottom: 8px; }
+  .notice {
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 13.5px;
+    line-height: 1.7;
+    display: flex;
+    gap: 10px;
+  }
+  .notice-icon { font-size: 18px; flex-shrink: 0; padding-top: 1px; }
+  .notice-body { flex: 1; }
+  .notice-body strong { display: block; margin-bottom: 4px; font-size: 13px; letter-spacing: 0.5px; }
+  .notice.warn { background: var(--warn-light); border-left: 3px solid var(--warn); }
+  .notice.warn strong { color: var(--warn); }
+  .notice.danger { background: var(--red-light); border-left: 3px solid var(--red); }
+  .notice.danger strong { color: var(--red); }
+  .notice.tip { background: var(--tip-light); border-left: 3px solid var(--tip); }
+  .notice.tip strong { color: var(--tip); }
+  .notice.forest { background: var(--snow); border-left: 3px solid var(--forest); }
+  .notice.forest strong { color: var(--forest); }
+
+  /* ─── ATTRACTION DETAIL ─── */
+  .attraction {
+    background: var(--parchment);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+    border: 1px solid var(--sand);
+  }
+  .attraction-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 15px;
+    color: var(--forest);
+    font-weight: 700;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .attr-badge {
+    font-size: 10px;
+    background: var(--forest);
+    color: white;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-family: 'Noto Sans SC', sans-serif;
+    font-weight: 500;
+  }
+  .attr-badge.free { background: var(--moss); }
+  .attr-badge.paid { background: var(--amber); color: white; }
+  .attr-badge.hot { background: var(--red); }
+  .attraction p { font-size: 13.5px; line-height: 1.75; color: #444; }
+  .attraction ul { padding-left: 18px; font-size: 13.5px; line-height: 1.9; color: #444; }
+
+  /* ─── CHECKLIST ─── */
+  .checklist-section {
+    background: white;
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0 3px 20px rgba(0,0,0,0.07);
+    margin-bottom: 48px;
+  }
+  .checklist-section h3 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 18px;
+    color: var(--forest);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .check-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+  }
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    padding: 8px 12px;
+    background: var(--snow);
+    border-radius: 8px;
+  }
+  .check-item::before {
+    content: '□';
+    color: var(--sage);
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+
+  /* ─── BUDGET TABLE ─── */
+  .budget-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin-bottom: 16px;
+  }
+  .budget-table th {
+    background: var(--forest);
+    color: white;
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 500;
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+  .budget-table td { padding: 10px 14px; border-bottom: 1px solid #eee; }
+  .budget-table tr:nth-child(even) td { background: var(--snow); }
+  .budget-table tr:last-child td { font-weight: 600; color: var(--forest); background: #f0f7f3; }
+
+  /* ─── SEPARATOR ─── */
+  .sep {
+    border: none;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--mist), transparent);
+    margin: 8px 0 20px;
+  }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    background: var(--forest);
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    padding: 32px;
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+  .footer strong { color: rgba(255,255,255,0.9); }
+
+  /* ─── PRINT FRIENDLY ─── */
+  @media print {
+    .hero { padding: 40px 24px 30px; }
+    .day-content { box-shadow: none; border: 1px solid #ddd; }
+    @page { margin: 20mm; }
+  }
+
+  @media (max-width: 640px) {
+    .timeline::before { left: 24px; }
+    .day-marker { width: 48px; }
+    .day-num { width: 44px; height: 44px; font-size: 11px; }
+    .day-content { margin-left: 60px; }
+    .day-body { padding: 16px; }
+    .day-header { padding: 16px; }
+    .hero-stats { gap: 20px; }
+  }
+</style>
+<style>
+/* Preview appended styles */
+ .preview-append :root{
+  --bg:#f6f4ef;
+  --card:#ffffff;
+  --green:#2d5a4b;
+  --green2:#4d7c69;
+  --gold:#b8924a;
+  --text:#222;
+  --sub:#666;
+  --warn:#c65b3d;
+  --line:#d8d8d8;
+} .preview-append *{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+} .preview-append body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.8;
+} .preview-append .hero{
+  background:
+  linear-gradient(135deg,#203a30 0%,#325949 50%,#5b8a77 100%);
+  color:white;
+  padding:80px 24px;
+  text-align:center;
+} .preview-append .hero h1{
+  font-size:48px;
+  margin-bottom:20px;
+  letter-spacing:2px;
+} .preview-append .hero p{
+  max-width:900px;
+  margin:auto;
+  font-size:18px;
+  color:rgba(255,255,255,.85);
+} .preview-append .container{
+  width:min(1100px,92%);
+  margin:auto;
+  padding:50px 0;
+} .preview-append .section-title{
+  margin-bottom:30px;
+} .preview-append .section-title h2{
+  font-size:32px;
+  color:var(--green);
+  margin-bottom:10px;
+} .preview-append .section-title p{
+  color:var(--sub);
+} .preview-append .notice{
+  background:#fff4ef;
+  border-left:6px solid var(--warn);
+  padding:22px;
+  border-radius:12px;
+  margin-bottom:40px;
+} .preview-append .notice h3{
+  color:var(--warn);
+  margin-bottom:10px;
+} .preview-append .timeline{
+  display:flex;
+  flex-direction:column;
+  gap:35px;
+} .preview-append .day{
+  background:var(--card);
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 8px 30px rgba(0,0,0,.06);
+} .preview-append .day-header{
+  background:linear-gradient(135deg,var(--green),var(--green2));
+  color:white;
+  padding:26px 32px;
+} .preview-append .day-header h3{
+  font-size:28px;
+  margin-bottom:8px;
+} .preview-append .day-header p{
+  opacity:.9;
+} .preview-append .day-body{
+  padding:30px;
+} .preview-append .route{
+  background:#f0f5f2;
+  border-radius:12px;
+  padding:16px 20px;
+  margin-bottom:25px;
+  color:var(--green);
+  font-weight:600;
+} .preview-append .grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+} .preview-append .card{
+  background:#fafafa;
+  border:1px solid #eee;
+  border-radius:14px;
+  padding:20px;
+} .preview-append .card h4{
+  color:var(--green);
+  margin-bottom:12px;
+  font-size:18px;
+} .preview-append ul{
+  padding-left:20px;
+} .preview-append li{
+  margin-bottom:8px;
+} .preview-append .tag{
+  display:inline-block;
+  background:#eef5f1;
+  color:var(--green);
+  padding:6px 12px;
+  border-radius:20px;
+  margin-right:8px;
+  margin-bottom:8px;
+  font-size:14px;
+} .preview-append .warn{
+  background:#fff3ee;
+  border:1px solid #ffd0c0;
+} .preview-append .warn h4{
+  color:var(--warn);
+} .preview-append .good{
+  background:#eef8f2;
+} .preview-append .good h4{
+  color:#2f7a55;
+} .preview-append .footer{
+  margin-top:60px;
+  background:#243c33;
+  color:white;
+  padding:50px 24px;
+  text-align:center;
+} .preview-append .footer p{
+  opacity:.85;
+  max-width:900px;
+  margin:auto;
+} .preview-append @media(max-width:768px){
+
+.hero h1{
+  font-size:34px;
+} .preview-append .grid{
+  grid-template-columns:1fr;
+} .preview-append .day-header h3{
+  font-size:24px;
+}
+
+}
+</style><style>
+/* 修复补充内容显示问题 */
+.preview-append .hero,
+.preview-append .hero *{
+  opacity: 1 !important;
+}
+
+.preview-append .hero h1{
+  color:#ffffff !important;
+  text-shadow:0 2px 12px rgba(0,0,0,0.35) !important;
+}
+
+.preview-append .hero p{
+  color:rgba(255,255,255,0.92) !important;
+}
+
+.preview-append .day-header h3,
+.preview-append .section-title h2,
+.preview-append .card h4{
+  opacity:1 !important;
+}
+
+.preview-append{
+  margin-top:40px;
+}
+
+.preview-append .footer{
+  border-radius:18px;
+  overflow:hidden;
+}
+</style><style>
+/* ===== 补充优化建议区域整体重构 ===== */
+
+.preview-append{
+  max-width: 900px;
+  margin: 80px auto 0;
+  padding-top: 10px;
+  position: relative;
+}
+
+.preview-append::before{
+  content:'';
+  display:block;
+  width:80px;
+  height:2px;
+  background:linear-gradient(to right, transparent, var(--amber), transparent);
+  margin:0 auto 40px;
+}
+
+.preview-append .container{
+  width:100%;
+  padding:0;
+}
+
+.preview-append .section-header{
+  margin-bottom:40px;
+}
+
+.preview-append .section-header h2{
+  font-family:'Noto Serif SC', serif;
+  font-size:28px;
+  letter-spacing:3px;
+  color:var(--forest);
+}
+
+/* 删除第二套大 Hero 的割裂感 */
+.preview-append .hero{
+  display:none !important;
+}
+
+/* 时间线重新适配主页面 */
+.preview-append .timeline{
+  gap:28px;
+}
+
+/* 卡片风格统一 */
+.preview-append .day{
+  background:white;
+  border-radius:18px;
+  overflow:hidden;
+  border:1px solid rgba(45,90,61,0.08);
+  box-shadow:0 3px 18px rgba(0,0,0,0.06);
+  margin-bottom:36px;
+}
+
+.preview-append .day-header{
+  padding:22px 28px;
+  background:linear-gradient(135deg,var(--forest),var(--moss));
+}
+
+.preview-append .day-header h3{
+  font-family:'Noto Serif SC', serif;
+  font-size:24px;
+  font-weight:700;
+  letter-spacing:1px;
+  color:#fff;
+}
+
+.preview-append .day-header p{
+  color:rgba(255,255,255,0.82);
+  font-size:13px;
+  margin-top:6px;
+}
+
+.preview-append .day-body{
+  padding:26px 28px;
+}
+
+.preview-append .route{
+  background:var(--snow);
+  border:1px solid var(--mist);
+  border-radius:10px;
+  padding:14px 18px;
+  color:var(--forest);
+  font-weight:600;
+}
+
+/* grid 更统一 */
+.preview-append .grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:16px;
+}
+
+.preview-append .card{
+  background:#fff;
+  border-radius:12px;
+  border:1px solid #edf0eb;
+  padding:18px;
+  box-shadow:none;
+}
+
+.preview-append .card h4{
+  font-size:15px;
+  margin-bottom:12px;
+  color:var(--forest);
+  font-weight:700;
+}
+
+.preview-append .card ul{
+  padding-left:18px;
+}
+
+.preview-append .card li{
+  color:#444;
+  line-height:1.8;
+  margin-bottom:6px;
+}
+
+/* warning 和 good 风格细化 */
+.preview-append .warn{
+  background:#fff7f3;
+  border-color:#ffd8ca;
+}
+
+.preview-append .good{
+  background:#f4faf6;
+  border-color:#dceee3;
+}
+
+/* 总结区域优化 */
+.preview-append .section-title{
+  text-align:center;
+  margin:60px 0 30px;
+}
+
+.preview-append .section-title h2{
+  font-family:'Noto Serif SC', serif;
+  font-size:26px;
+  color:var(--forest);
+}
+
+/* 移动端 */
+@media(max-width:768px){
+  .preview-append .day-header h3{
+    font-size:20px;
+  }
+
+  .preview-append .day-body{
+    padding:18px;
+  }
+}
+</style></head>
+<body>
+<!-- HERO -->
+<div class="hero">
+<div class="hero-mountains"></div>
+<div class="hero-badge">XINJIANG · YILI · 深度游</div>
+<h1>伊犁河谷<br/>六日全攻略</h1>
+<p class="hero-sub">乌鲁木齐出发 · 经典环线 · 夏塔古道深度版 · 适用 6–8 月</p>
+<div class="hero-stats">
+<div class="stat"><span class="stat-num">6</span><span class="stat-label">天行程</span></div>
+<div class="stat"><span class="stat-num">~1800</span><span class="stat-label">公里总里程</span></div>
+<div class="stat"><span class="stat-num">2500+</span><span class="stat-label">人均参考预算（元）</span></div>
+<div class="stat"><span class="stat-num">12+</span><span class="stat-label">核心景点</span></div>
+</div>
+</div>
+<div class="container">
+<!-- 行程总览 -->
+<div class="section-header">
+<h2>行程总览</h2>
+<div class="section-line"></div>
+</div>
+<div class="overview-grid">
+<div class="ov-card">
+<h4>推荐出行时间</h4>
+<p><strong>6月下旬 – 8月</strong><br/>薰衣草、油菜花盛开，夏塔古道雪线低，草原最绿</p>
+</div>
+<div class="ov-card">
+<h4>交通方式</h4>
+<p>全程<strong>自驾</strong>为主，建议租 SUV 或性能较好的轿车，部分道路路况较差</p>
+</div>
+<div class="ov-card">
+<h4>人均预算</h4>
+<p>不含机票/火车票<br/><strong>经济型：约 2500 元</strong><br/>舒适型：约 4000 元</p>
+</div>
+<div class="ov-card">
+<h4>适合人群</h4>
+<p>情侣 / 家庭 / 好友结伴，有一定自驾经验，可接受山路和部分路况差的路段</p>
+</div>
+</div>
+<!-- 重要提示 -->
+<div class="notices" style="margin-bottom:48px">
+<div class="notice danger">
+<div class="notice-icon">⚠️</div>
+<div class="notice-body">
+<strong>行前必读 · 安全提示</strong>
+      新疆山区道路弯多路窄，夜间不建议长途驾驶。全程提前下载<strong>奥维互动地图</strong>离线包（赛里木湖、夏塔、唐布拉均有信号盲区）。备好急救药品和车载充电器。
+    </div>
+</div>
+<div class="notice warn">
+<div class="notice-icon">🚗</div>
+<div class="notice-body">
+<strong>车辆要求</strong>
+      Day 5 的 X779 县道入口段、布隆沟深入段路况较差，强烈建议 SUV 或高底盘车辆。普通轿车可游览布隆沟铺装路段（约 15km），但不建议深入非铺装路段，<strong>雨天禁走 X779</strong>。
+    </div>
+</div>
+<div class="notice tip">
+<div class="notice-icon">📲</div>
+<div class="notice-body">
+<strong>预订清单（出发前）</strong>
+      ①赛里木湖景区门票（旺季易满）②特克斯八卦城无人机飞行报备（提前1天，"八卦城文旅"公众号）③夏塔古道景区确认开放状态 ④唐布拉百里画廊确认营地/住宿
+    </div>
+</div>
+</div>
+<!-- ───────────── TIMELINE ───────────── -->
+<div class="timeline">
+<!-- DAY 0 -->
+<div class="day-block" style="animation-delay:0.05s">
+<div class="day-marker">
+<div class="day-num day0">D<span>出发</span></div>
+</div>
+<div class="day-content">
+<div class="day-header sky-bg">
+<div>
+<div class="day-title">Day 0 · 提前出发（强烈建议）</div>
+<div class="day-subtitle">乌鲁木齐 → 奎屯 / 精河</div>
+</div>
+<div class="day-meta">
+<span class="meta-tag">🚗 约300km · 3.5h</span>
+<span class="meta-tag">夜宿奎屯</span>
+</div>
+</div>
+<div class="day-body">
+<div class="route-bar">
+<span class="route-stop">乌鲁木齐</span>
+<span class="route-arrow">──G30精伊霍高速──▶</span>
+<span class="route-stop">奎屯 / 精河</span>
+<span class="route-arrow">（次日清晨1.5h）──▶</span>
+<span class="route-stop">赛里木湖</span>
+</div>
+<div class="notices">
+<div class="notice forest">
+<div class="notice-icon">💡</div>
+<div class="notice-body">
+<strong>为什么要 Day 0？</strong>
+              乌鲁木齐至赛里木湖 540km，若当天出发游湖会导致全天驾驶超 12 小时。提前一天开至奎屯（约 300km），次日清晨仅需 1.5 小时即可抵达赛里木湖看日出，安全舒适。
+            </div>
+</div>
+</div>
+<div class="cards-grid">
+<div class="info-card card-stay">
+<h5>🏨 住宿建议</h5>
+            奎屯市区连锁酒店（锦江之星、汉庭等），价格约 150–250 元/晚。精河县城也可，两地均有大型加油站，可顺路加满油。
+          </div>
+<div class="info-card card-food">
+<h5>🍜 晚餐推荐</h5>
+            奎屯夜市，羊肉串、大盘鸡、抓饭均有，人均 40–60 元。早餐在酒店解决，次日出发要早（建议 05:30 出发赶日出）。
+          </div>
+</div>
+</div>
+</div>
+</div>
+<!-- DAY 1 -->
+<div class="day-block" style="animation-delay:0.1s">
+<div class="day-marker">
+<div class="day-num">D<span>01</span></div>
+</div>
+<div class="day-content">
+<div class="day-header">
+<div>
+<div class="day-title">Day 1 · 碧湖与峡谷</div>
+<div class="day-subtitle">赛里木湖日出 → 果子沟 → 霍城县</div>
+</div>
+<div class="day-meta">
+<span class="meta-tag">🚗 全程约230km</span>
+<span class="meta-tag">夜宿霍城</span>
+</div>
+</div>
+<div class="day-body">
+<div class="route-bar">
+<span class="route-stop">奎屯/精河</span>
+<span class="route-arrow">─1.5h─▶</span>
+<span class="route-stop">赛里木湖</span>
+<span class="route-arrow">─52km─▶</span>
+<span class="route-stop">果子沟大桥</span>
+<span class="route-arrow">─130km─▶</span>
+<span class="route-stop">霍城县</span>
+</div>
+<div class="schedule">
+<div class="schedule-item">
+<div class="sch-time">05:30</div>
+<div class="sch-text">从奎屯/精河出发，走 G30 精伊霍高速，约 1.5 小时后抵达赛里木湖</div>
+</div>
+<div class="schedule-item">
+<div class="sch-time">07:00–10:00</div>
+<div class="sch-text"><strong>🏔 赛里木湖</strong>——东门入场，<strong>顺时针游览</strong>：东门 → 南岸（重点"松树头"林区拍摄）→ 北岸观景台。建议租电瓶车或步行约 5–8km。新疆夏季日出约 6:30，湖面雪山倒影最美。</div>
+</div>
+<div class="schedule-item">
+<div class="sch-time">10:30</div>
+<div class="sch-text">从赛里木湖南门出发，右转 → 导航"果子沟观景台度假山庄"</div>
+</div>
+<div class="schedule-item">
+<div class="sch-time">11:00–12:30</div>
+<div class="sch-text"><strong>🌉 果子沟大桥</strong>——认准<strong>第4停车场</strong>（路边有小吃摊、木栈道）。清晨或傍晚光线最佳。可步行栈道观峡谷全貌，约 45 分钟。可选：仙女湖区间车（45元/人），骑马（50–100元/人）。</div>
+</div>
+<div class="schedule-item">
+<div class="sch-time">13:00</div>
+<div class="sch-text">景区小吃摊午餐，烤肉串、抓饭，人均约 30–50 元</div>
+</div>
+<div class="schedule-item">
+<div class="sch-time">14:30–17:30</div>
+<div class="sch-text">驾车前往霍城县（约 2 小时）。沿途为伊犁河谷平原，风景开阔，薰衣草田连片（6月中–7月中）</div>
+</div>
+<div class="schedule-item">
+<div class="sch-time">18:00</div>
+<div class="sch-text">入住霍城，休整，晚餐后散步，为明日早起做准备</div>
+</div>
+</div>
+<div class="attraction">
+<div class="attraction-title">🌊 赛里木湖 <span class="attr-badge paid">门票约75元</span></div>
+<ul>
+<li>海拔 2073m，面积 458 平方公里，中国西部最大高山冷水湖</li>
+<li><strong>顺时针游览</strong>（东门进），逆时针方向光线较差</li>
+<li>晴天必须，提前看天气；多云或阴天水面失色，建议推迟行程</li>
+<li>湖内住宿价格贵且条件一般，<strong>不建议在湖内住宿</strong>，当天游览即可</li>
+<li>湖边早晨温度 5–12°C，务必带外套</li>
+</ul>
+</div>
+<div class="cards-grid">
+<div class="info-card card-stay">
+<h5>🏨 住宿推荐</h5>
+<strong>云升酒店</strong>（霍城县城，环境较好，设施齐全）<br/>
+            备选：霍城县城各连锁酒店，价格约 150–300 元/晚
+          </div>
+<div class="info-card card-food">
+<h5>🍴 晚餐</h5>
+            霍城特色：清真牛肉面、缸子肉、大盘鸡。<br/>
+            建议搜索小红书"霍城美食"选择当季口碑好的餐厅
+          </div>
+</div>
+<div class="notices">
+<div class="notice warn">
+<div class="notice-icon">⛽</div>
+<div class="notice-body"><strong>加油提示</strong>霍城县城有加油站，次日前往伊宁后加油机会多，但建议在霍城加满。伊昭公路沿线加油站少。</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- DAY 2 -->
+<div class="day-block" style="animation-delay:0.15s">
+<div class="day-marker">
+<div class="day-num">D<span>02</span></div>
+</div>
+<div class="day-content">
+<div class="day-header">
+<div>
+<div class="day-title">Day 2 · 薰衣草与老城时光</div>
+<div class="day-subtitle">霍城薰衣草 → 伊宁喀赞其 → 六星街 → 伊犁河</div>
+</div>
+<div class="day-meta">
+<span class="meta-tag">🚗 约80km</span>
+<span class="meta-tag">夜宿伊宁</span>
+</div>
+</div>
+<div class="day-body">
+<div class="route-bar">
+<span class="route-stop">霍城县</span>
+<span class="route-arrow">─30min─▶</span>
+<span class="route-stop">晃晃村薰衣草</span>
+<span class="route-arrow">─20min─▶</span>
+<span class="route-stop">惠远古城</span>
+<span class="route-arrow">─1h─▶</span>
+<span class="route-stop">伊宁喀赞其</span>
+<span class="route-arrow">─步行─▶</span>
+<span class="route-stop">六星街</span>
+</div>
+<div class="schedule">
+<div class="schedule-item">
+<div class="sch-time">07:30–09:00</div>
+<div class="sch-text"><strong>🌸 晃晃村薰衣草田</strong>——霍城是全国最大的薰衣草产区，花期 6 月中旬–7 月中旬。清晨光线柔和，游客稀少，拍照最佳。观光+拍照约 1–1.5 小时</div>
+</div>
+<div class="schedule-item">
+<div class="sch-time">09:30–11:00</div>
+<div class="sch-text"><strong>🏛 惠远古城</strong>（可选）——清代西域政治中心，钟鼓楼和古城墙保存完好，历史感强，适合慢慢游览。若时间紧可跳过直奔伊宁</div>
+</div>
+<div class="schedule-item">
+<div class="sch-time">11:30–13:00</div>
+<div class="sch-text">驾车前往伊宁市（约 50km），途经中华福寿山可选停</div>
+</div>
+<div class="schedule-item">
+<div class="sch-time">13:00</div>
+<div class="sch-text">伊宁午餐，推荐在喀赞其附近解决（见下方美食）</div>
+</div>
+<div class="schedule-item">
+<div class="sch-time">14:00–17:00</div>
+<div class="sch-text"><strong>🔷 喀赞其民俗村</strong>——打车/导航至"喀赞其民俗村主入口"，<strong>免费</strong>。蓝色巷道 + 维吾尔族木格花窗，最佳拍摄时段 14:00–17:00（光线侧照）。体验哈迪克马车（哒哒穿蓝巷，约 30–50 元）</div>
+</div>
+<div class="schedule-item">
+<div class="sch-time">17:30–20:00</div>
+<div class="sch-text"><strong>🎶 六星街</strong>——步行至六星街（距喀赞其约 15 分钟步行），冲进亚历山大手风琴馆（800 余架古董琴），品俄罗斯族糕点：杏子饼干 + 拿破仑酥 + 格瓦斯，找阿力克桑德的面包房现烤面包</div>
+</div>
+<div class="schedule-item">
+<div class="sch-time">20:30–22:00</div>
+<div class="sch-text"><strong>🌊 伊犁河夜景</strong>——新疆夏季日落约 22:00 后，傍晚河边散步是绝佳体验。可骑共享单车沿河骑行</div>
+</div>
+</div>
+<div class="cards-grid">
+<div class="info-card card-food">
+<h5>🍢 伊宁必吃</h5>
+<strong>古兰丹姆百年冰淇淋</strong>（喀赞其附近，奶味浓郁）<br/>
+<strong>烤包子</strong>：酥皮羊肉，一定要趁热吃<br/>
+<strong>缸子肉</strong>：暖胃首选<br/>
+<strong>江边鱼宴</strong>（宁远郡店，喜欢鱼锅推荐）<br/>
+<strong>十秒到过桥米线</strong>（伊犁州一中对面）
+          </div>
+<div class="info-card card-stay">
+<h5>🏨 住宿推荐</h5>
+            伊宁市区连锁酒店，价格约 200–350 元/晚<br/>
+            建议住在<strong>六星街或喀赞其</strong>附近，步行方便<br/>
+            附近有林则徐纪念馆可顺路参观
+          </div>
+</div>
+<div class="notices">
+<div class="notice tip">
+<div class="notice-icon">📸</div>
+<div class="notice-body"><strong>拍摄时机</strong>喀赞其最佳光影：新疆早 8–10 点（侧光）/ 晚 7 点后（黄金时段）。若住伊宁，次日清晨也可去喀赞其补拍。</div>
+</div>
+<div class="notice warn">
+<div class="notice-icon">⚠️</div>
+<div class="notice-body"><strong>薰衣草花期提示</strong>晃晃村薰衣草花期约 6 月中旬–7 月中旬，出行前务必确认当年花期（小红书搜索"霍城薰衣草 2025"）。非花期仅有绿叶，观赏价值大幅降低。</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- DAY 3 -->
+<div class="day-block" style="animation-delay:0.2s">
+<div class="day-marker">
+<div class="day-num special">D<span>03</span></div>
+</div>
+<div class="day-content">
+<div class="day-header special">
+<div>
+<div class="day-title">Day 3 · 夏塔古道 深度徒步</div>
+<div class="day-subtitle">伊宁 → 伊昭公路 → 昭苏 → 夏塔 → 特克斯</div>
+</div>
+<div class="day-meta">
+<span class="meta-tag">🥾 徒步为主</span>
+<span class="meta-tag">🚗 约260km</span>
+<span class="meta-tag">夜宿特克斯</span>
+</div>
+</div>
+<div class="day-body">
+<div class="route-bar">
+<span class="route-stop">伊宁</span>
+<span class="route-arrow">─伊昭公路190km─▶</span>
+<span class="route-stop">昭苏县城</span>
+<span class="route-arrow">─50km─▶</span>
+<span class="route-stop">夏塔景区</span>
+<span class="route-arrow">─62km─▶</span>
+<span class="route-stop">特克斯</span>
+</div>
+<div class="notice danger" style="margin-bottom:16px">
+<div class="notice-icon">🏔</div>
+<div class="notice-body">
+<strong>夏塔古道行前必读</strong>
+            夏塔景区内<strong>无餐饮</strong>，必须自备干粮和饮水（至少 2L/人）。徒步路段最高海拔约 2600m，有高反风险，建议携带葡萄糖和红景天。穿防滑登山鞋，勿穿运动鞋或拖鞋。景区入口距昭苏县城约 50km，路上加油。
+          </div>
+</div>
+<div class="schedule">
+<div class="schedule-item">
+<div class="sch-time">06:30</div>
+<div class="sch-text">早起，在伊宁吃早餐并购买干粮（面包、能量棒、水果、矿泉水）</div>
+</div>
+<div class="schedule-item">
+<div class="sch-time">07:00–10:00</div>
+<div class="sch-text">沿<strong>伊昭公路（S218）</strong>自驾前往昭苏，约 190km / 3 小时。沿途经天山南麓，风景极佳，道路质量好。昭苏油菜花田（7月）路上即可观赏</div>
+</div>
+<div class="schedule-item">
+<div class="sch-time">10:00–10:30</div>
+<div class="sch-text">昭苏县城短暂补给：加油、买干粮、上厕所（景区内设施有限），然后前往夏塔景区（约 50km，1 小时）</div>
+</div>
+<div class="schedule-item">
+<div class="sch-time">11:30</div>
+<div class="sch-text">抵达<strong>夏塔景区入口</strong>，购票并存放不必要行李，穿戴好徒步装备</div>
+</div>
+<div class="schedule-item">
+<div class="sch-time">12:00–16:30</div>
+<div class="sch-text"><strong>🥾 夏塔古道徒步</strong>——推荐路线（见下方详解），全程约 10–14km，含休息约 4–5 小时</div>
+</div>
+<div class="schedule-item">
+<div class="sch-time">17:00</div>
+<div class="sch-text">返回停车场，补水休息，驾车前往特克斯县（约 62km / 1 小时）</div>
+</div>
+<div class="schedule-item">
+<div class="sch-time">18:30–20:00</div>
+<div class="sch-text">抵达特克斯，入住，晚餐，放松腿部</div>
+</div>
+<div class="schedule-item">
+<div class="sch-time">20:00</div>
+<div class="sch-text">若有体力可去太极坛夜市（20:00–24:00）：烤包子 3 元/个，酸奶粽子 8 元/份</div>
+</div>
+</div>
+<div class="attraction">
+<div class="attraction-title">🏔 夏塔古道 · 推荐徒步路线 <span class="attr-badge hot">强烈推荐</span></div>
+<p style="margin-bottom:10px">夏塔古道是汉代以来的古丝绸之路支线，穿越天山腹地，雪山、冰川、云杉林、高山草甸、溪流同框，是新疆最美徒步线路之一。</p>
+<div style="background:var(--snow);border-radius:8px;padding:14px;margin-top:8px">
+<div style="font-size:13px;font-weight:600;color:var(--forest);margin-bottom:8px;letter-spacing:1px">📍 推荐路线（半日轻徒步）</div>
+<div style="display:flex;flex-direction:column;gap:6px;font-size:13.5px">
+<div style="display:flex;align-items:flex-start;gap:10px">
+<span style="background:var(--forest);color:white;padding:2px 8px;border-radius:10px;font-size:11px;flex-shrink:0;margin-top:2px">起点</span>
+<span>景区大门入口（停车场）</span>
+</div>
+<div style="display:flex;align-items:flex-start;gap:10px">
+<span style="background:var(--sky);color:white;padding:2px 8px;border-radius:10px;font-size:11px;flex-shrink:0;margin-top:2px">30min</span>
+<span><strong>温泉酒店</strong>——可短暂休息（景区内住宿，价格较高），温泉泡池（可选）</span>
+</div>
+<div style="display:flex;align-items:flex-start;gap:10px">
+<span style="background:var(--sky);color:white;padding:2px 8px;border-radius:10px;font-size:11px;flex-shrink:0;margin-top:2px">1.5h</span>
+<span><strong>青蛙泉</strong>——高山渗出的天然泉水，清澈见底，溪边野花遍地，绝佳午餐地点（吃干粮）</span>
+</div>
+<div style="display:flex;align-items:flex-start;gap:10px">
+<span style="background:var(--moss);color:white;padding:2px 8px;border-radius:10px;font-size:11px;flex-shrink:0;margin-top:2px">+2h</span>
+<span><strong>木扎尔特冰川观景台</strong>——视体力选择，可见终年冰川近景，蓝色冰舌壮观，返回约需同等时间</span>
+</div>
+<div style="display:flex;align-items:flex-start;gap:10px">
+<span style="background:var(--amber);color:white;padding:2px 8px;border-radius:10px;font-size:11px;flex-shrink:0;margin-top:2px">终点</span>
+<span>原路返回停车场（景区为峡谷地形，需原路返回）</span>
+</div>
+</div>
+</div>
+<ul style="margin-top:12px">
+<li><strong>体力要求</strong>：中等，全程约 10–14km（含往返），海拔差约 400m，健康成人均可完成</li>
+<li><strong>门票</strong>：约 50 元/人，区间车另计（若不想全程步行可乘坐）</li>
+<li><strong>骑马</strong>：景区内有马匹可租，约 100–200 元/人，适合体力不佳者</li>
+<li><strong>最佳季节</strong>：6 月下旬–8 月，积雪消融，草甸最绿；9 月后可能降雪封路</li>
+</ul>
+</div>
+<div class="cards-grid">
+<div class="info-card card-stay">
+<h5>🏨 特克斯住宿</h5>
+<strong>七品巷民宿</strong>：哈萨克毡房风格，约 200 元/晚，露台可拍星轨<br/>
+<strong>卦台宾馆</strong>：近太极坛，设施完善，约 150 元/晚含早餐<br/>
+<strong>高端选择</strong>：易经文化主题酒店，天山景观浴缸，约 600 元+
+          </div>
+<div class="info-card card-food">
+<h5>🍖 特克斯晚餐</h5>
+<strong>马白开来羊排揪片子</strong>（离街口，小份 68 元 2 人量）<br/>
+<strong>阔克铁克农家乐</strong>（手抓羊肉 + 皮牙子）人均 60 元<br/>
+            夜市：太极坛夜市 20:00–24:00
+          </div>
+</div>
+<div class="notices">
+<div class="notice warn">
+<div class="notice-icon">🎒</div>
+<div class="notice-body">
+<strong>夏塔徒步装备清单</strong>
+              防滑登山鞋（必须）· 防晒霜 SPF50+（高海拔紫外线强）· 太阳镜 · 防风外套（即使夏季山顶也可能 10°C 以下）· 足量干粮和饮水（2L/人以上）· 葡萄糖/红景天 · 手机备用充电宝
+            </div>
+</div>
+<div class="notice tip">
+<div class="notice-icon">📷</div>
+<div class="notice-body"><strong>摄影提示</strong>夏塔光线充足，早午间均可拍摄。手机拍摄足够，若带相机建议带广角镜头捕捉雪山全景。青蛙泉附近溪水倒影是拍摄热点。</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- DAY 4 -->
+<div class="day-block" style="animation-delay:0.25s">
+<div class="day-marker">
+<div class="day-num">D<span>04</span></div>
+</div>
+<div class="day-content">
+<div class="day-header">
+<div>
+<div class="day-title">Day 4 · 八卦迷城与秘境县城</div>
+<div class="day-subtitle">特克斯八卦城 → 尼勒克县</div>
+</div>
+<div class="day-meta">
+<span class="meta-tag">🚗 约130km</span>
+<span class="meta-tag">夜宿尼勒克</span>
+</div>
+</div>
+<div class="day-body">
+<div class="route-bar">
+<span class="route-stop">特克斯</span>
+<span class="route-arrow">─八卦城游览─</span>
+<span class="route-stop">离街步行街</span>
+<span class="route-arrow">─伊昭公路130km─▶</span>
+<span class="route-stop">尼勒克县</span>
+</div>
+<div class="notice warn" style="margin-bottom:16px">
+<div class="notice-icon">🛸</div>
+<div class="notice-body"><strong>无人机报备</strong>如需在八卦城上空航拍，须<strong>今晚（Day 3 晚上）</strong>在"八卦城文旅"公众号完成报备，上传身份证和无人机型号，免费。中心区信号干扰多，建议在城外阿克塔斯草原起飞（距城 15km）。未报备飞行罚款 500 元。</div>
+</div>
+<div class="schedule">
+<div class="schedule-item">
+<div class="sch-time">08:30–10:30</div>
+<div class="sch-text"><strong>🔯 太极坛 &amp; 八卦城博物馆</strong>——中心太极坛免费开放；地下博物馆 20 元/人，有免费讲解员（每小时一场）。登二层俯瞰放射状街道布局</div>
+</div>
+<div class="schedule-item">
+<div class="sch-time">10:30–12:30</div>
+<div class="sch-text"><strong>🧶 离街民俗风情步行街</strong>——哈萨克 + 维吾尔风情街：哈萨克毛毡包（80–150元）、手工皮雕（定制需提前1天）。古兰丹姆冰淇淋 18 元/份，乌孙奶茶馆咸奶茶 6 元/碗</div>
+</div>
+<div class="schedule-item">
+<div class="sch-time">12:30</div>
+<div class="sch-text">午餐：羊排揪片子或农家抓饭（附近餐厅众多）</div>
+</div>
+<div class="schedule-item">
+<div class="sch-time">13:30–14:30</div>
+<div class="sch-text">可选：<strong>摩天轮</strong>（八卦公园内，40元，傍晚更美）或驾车至<strong>阿克塔斯草原观景台</strong>（免费，城外 15km，晴天可见全城轮廓）</div>
+</div>
+<div class="schedule-item">
+<div class="sch-time">15:00–17:00</div>
+<div class="sch-text">驾车前往尼勒克县（约 130km / 2 小时），伊昭公路沿途风光优美</div>
+</div>
+<div class="schedule-item">
+<div class="sch-time">17:30–19:00</div>
+<div class="sch-text"><strong>🌳 湿地古杨风景区</strong>（可选）——五六百年古树，景区内可骑自行车，位于县城内，非常惬意</div>
+</div>
+<div class="schedule-item">
+<div class="sch-time">19:30</div>
+<div class="sch-text">入住尼勒克，晚餐在弥月泉小区门口一条街，或玉玺巷子（对面广场），傅氏烘焙点心推荐</div>
+</div>
+</div>
+<div class="cards-grid">
+<div class="info-card card-stay">
+<h5>🏨 尼勒克住宿</h5>
+<strong>巴厘岛酒店</strong>（新开，环境好，夏天门口有烧烤摊）<br/>
+            酒店门口可喝酒吃烧烤，放松气氛极佳
+          </div>
+<div class="info-card card-food">
+<h5>🍱 尼勒克美食</h5>
+<strong>阿凡提火锅</strong> · <strong>辣八香</strong><br/>
+            弥月泉小区门口美食街（种类丰富）<br/>
+            玉玺巷子 + 傅氏烘焙
+          </div>
+</div>
+<div class="notices">
+<div class="notice tip">
+<div class="notice-icon">🛍</div>
+<div class="notice-body"><strong>购物防坑</strong>离街工艺品可砍价（按标价 7 折起），慎买"天山雪莲"（多为人工种植，价格虚高）。拍摄牧民需先征得同意，清真寺内勿大声喧哗。</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- DAY 5 -->
+<div class="day-block" style="animation-delay:0.3s">
+<div class="day-marker">
+<div class="day-num">D<span>05</span></div>
+</div>
+<div class="day-content">
+<div class="day-header">
+<div>
+<div class="day-title">Day 5 · 秘境公路与画廊露营</div>
+<div class="day-subtitle">X779县道 → 奇仁托海 → 布隆沟 → 唐布拉百里画廊</div>
+</div>
+<div class="day-meta">
+<span class="meta-tag">🏕 露营推荐</span>
+<span class="meta-tag">🚗 全程约120km</span>
+</div>
+</div>
+<div class="day-body">
+<div class="route-bar">
+<span class="route-stop">尼勒克</span>
+<span class="route-arrow">─X779─▶</span>
+<span class="route-stop">奇仁托海</span>
+<span class="route-arrow">──▶</span>
+<span class="route-stop">布隆沟</span>
+<span class="route-arrow">──▶</span>
+<span class="route-stop">唐布拉百里画廊</span>
+<span class="route-arrow">（露营）</span>
+</div>
+<div class="notice danger" style="margin-bottom:16px">
+<div class="notice-icon">🚨</div>
+<div class="notice-body">
+<strong>X779 县道行车警告</strong>
+            入口峡谷段约 2km 路况极差（碎石路），<strong>轿车慢行可通过，雨天禁止进入</strong>。建议 SUV 或高底盘车。布隆沟非铺装路段（约 4km）普通轿车勿深入，在铺装路段尽头欣赏风景即可。出发前查看天气预报，确认晴天再走此路。
+          </div>
+</div>
+<div class="schedule">
+<div class="schedule-item">
+<div class="sch-time">07:00</div>
+<div class="sch-text">出发前检查车辆，备好干粮饮水（全天无餐厅，自备午餐）</div>
+</div>
+<div class="schedule-item">
+<div class="sch-time">07:30</div>
+<div class="sch-text">从尼勒克出发，走 <strong>X779 县道</strong>（导航：吉林台水库景区服务中心，路过即可；再导航至二道湾—选尼勒克境内—再至乌斯拉台镇）</div>
+</div>
+<div class="schedule-item">
+<div class="sch-time">08:30–09:30</div>
+<div class="sch-text">通过入口峡谷段后视野豁然开朗，进入<strong>高山草原路段</strong>，沿途停车拍照</div>
+</div>
+<div class="schedule-item">
+<div class="sch-time">09:30–10:30</div>
+<div class="sch-text"><strong>🏔 奇仁托海二道湾观景台</strong>——停车场至山顶约 15 分钟步行，可俯瞰奇仁托海全景 + 湖畔村庄。<strong>注意：停车场旁的湖边小路仅适合徒步，轿车勿入</strong></div>
+</div>
+<div class="schedule-item">
+<div class="sch-time">11:00–13:00</div>
+<div class="sch-text"><strong>🌲 布隆沟</strong>——前 15km 为铺装路面，云杉+草甸+溪流，风景已极佳。铺装路面尽头停车，享用自备午餐，欣赏山谷风光</div>
+</div>
+<div class="schedule-item">
+<div class="sch-time">13:30</div>
+<div class="sch-text">返回主路，驶入独库公路（G217），南行进入<strong>唐布拉百里画廊</strong></div>
+</div>
+<div class="schedule-item">
+<div class="sch-time">14:30–17:00</div>
+<div class="sch-text"><strong>🌄 唐布拉百里画廊</strong>——沿公路驾驶即是风景，在百里画廊观景台前留意合适停车拍摄点。小华山（15元）可爬，仙女湖（骑马200元）路不好找，不推荐</div>
+</div>
+<div class="schedule-item">
+<div class="sch-time">16:30</div>
+<div class="sch-text"><strong>📍 网红 S 弯</strong>——导航"八公里滑翔伞飞行营地"，穿过景观步道下河边才能看到，容易错过，注意提前导航</div>
+</div>
+<div class="schedule-item">
+<div class="sch-time">19:00–日落</div>
+<div class="sch-text">百里画廊观景台服务区扎营，欣赏唐布拉草原日落（新疆夏季日落约 21:30–22:00）</div>
+</div>
+</div>
+<div class="attraction">
+<div class="attraction-title">🌄 唐布拉百里画廊 <span class="attr-badge free">免费</span> <span class="attr-badge hot">强烈推荐</span></div>
+<p>G217 独库公路沿线约 100km 的峡谷草原画廊，云杉森林与雪峰草甸交替出现。比那拉提商业化程度低得多，风景原始震撼，被誉为"比那拉提更美的存在"。夏季傍晚光线绝佳，建议留足 2–3 小时慢游。</p>
+<ul style="margin-top:8px">
+<li><strong>露营</strong>：百里画廊观景台服务区可搭帐篷，村民帐篷含餐 100 元/人，人多可讲价</li>
+<li><strong>住宿替代</strong>：若不露营，可驾车至乔尔玛或前方住宿点</li>
+</ul>
+</div>
+<div class="notices">
+<div class="notice forest">
+<div class="notice-icon">🏕</div>
+<div class="notice-body"><strong>露营准备</strong>建议自带睡袋、防潮垫、头灯。高山夜间温度约 8–15°C，即使夏季也需带厚外套。林区防火期注意禁止明火，询问营地工作人员规定。</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- DAY 6 -->
+<div class="day-block" style="animation-delay:0.35s">
+<div class="day-marker">
+<div class="day-num day6">D<span>06</span></div>
+</div>
+<div class="day-content">
+<div class="day-header gold-bg">
+<div>
+<div class="day-title">Day 6 · 天路回眸与归途</div>
+<div class="day-subtitle">乔尔玛 → 恰西 → 库尔德宁 → 返程</div>
+</div>
+<div class="day-meta">
+<span class="meta-tag">独库公路北段</span>
+<span class="meta-tag">🚗 返乌鲁木齐</span>
+</div>
+</div>
+<div class="day-body">
+<div class="route-bar">
+<span class="route-stop">百里画廊</span>
+<span class="route-arrow">─35km─▶</span>
+<span class="route-stop">乔尔玛</span>
+<span class="route-arrow">──▶</span>
+<span class="route-stop">恰西</span>
+<span class="route-arrow">──▶</span>
+<span class="route-stop">库尔德宁</span>
+<span class="route-arrow">─沿G217/G312─▶</span>
+<span class="route-stop">乌鲁木齐</span>
+</div>
+<div class="schedule">
+<div class="schedule-item">
+<div class="sch-time">07:00</div>
+<div class="sch-text">营地早起，看清晨草原薄雾，收拾帐篷出发</div>
+</div>
+<div class="schedule-item">
+<div class="sch-time">08:00–09:30</div>
+<div class="sch-text"><strong>🕊 乔尔玛革命烈士陵园</strong>——长眠着为修建独库公路牺牲的 168 位英烈（平均年龄不足 25 岁）。20 米高纪念碑，气氛肃穆。配套天山独库公路纪念馆展示旧工具与历史照片，约 1 小时。入场免费，内心触动极深</div>
+</div>
+<div class="schedule-item">
+<div class="sch-time">10:00–12:30</div>
+<div class="sch-text"><strong>🌊 恰西森林公园</strong>——被誉为"伊犁小九寨"，溪流瀑布 + 百年云杉林，乘区间车进入（约 30 元/人），游览约 2 小时。早入场游客少，体验更佳</div>
+</div>
+<div class="schedule-item">
+<div class="sch-time">13:00</div>
+<div class="sch-text">简单午餐（景区附近农家乐，或自备）</div>
+</div>
+<div class="schedule-item">
+<div class="sch-time">14:00–16:00</div>
+<div class="sch-text"><strong>🌸 库尔德宁</strong>——联合国教科文组织认定"新疆天山"世界自然遗产核心区。6–7 月野花草甸盛开，云杉林雪峰背景，是全程最接近"原始天山"的景点。建议步行入内约 1.5 小时</div>
+</div>
+<div class="schedule-item">
+<div class="sch-time">16:30</div>
+<div class="sch-text">从库尔德宁出发，沿 G217 北上接 G312 返回乌鲁木齐，约 250km / 3–3.5 小时（路况好，高速为主）</div>
+</div>
+<div class="schedule-item">
+<div class="sch-time">20:00</div>
+<div class="sch-text">抵达乌鲁木齐，还车，晚餐，行程圆满结束</div>
+</div>
+</div>
+<div class="attraction">
+<div class="attraction-title">🌿 库尔德宁 <span class="attr-badge hot">世界自然遗产</span></div>
+<ul>
+<li>世界上最大的野苹果林分布区之一，6–7 月野花种类多达数十种</li>
+<li>海拔 1600–2500m，温度舒适，是返程前最后一个高质量景点</li>
+<li>建议早入场（景区 08:00 开放），中午前游览完毕再启程返乌</li>
+</ul>
+</div>
+<div class="notices">
+<div class="notice tip">
+<div class="notice-icon">⛽</div>
+<div class="notice-body"><strong>返程加油</strong>库尔德宁前往乌鲁木齐全程高速为主，奎屯有大型加油站，建议在奎屯或精河加油后再上高速，避免途中断油。</div>
+</div>
+<div class="notice forest">
+<div class="notice-icon">📱</div>
+<div class="notice-body"><strong>赶路备选</strong>若时间紧或疲劳，乔尔玛后可直接上 G217 → G312 返回乌鲁木齐，跳过恰西和库尔德宁，全程约 4 小时抵达。安全第一，不要疲劳驾驶。</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div><!-- end timeline -->
+<!-- 参考预算 -->
+<div class="section-header">
+<h2>参考预算（人均）</h2>
+<div class="section-line"></div>
+</div>
+<div class="checklist-section" style="padding:0;overflow:hidden;margin-bottom:48px">
+<table class="budget-table">
+<thead>
+<tr><th>项目</th><th>经济型</th><th>舒适型</th><th>备注</th></tr>
+</thead>
+<tbody>
+<tr><td>住宿（6晚）</td><td>900 元</td><td>1800 元</td><td>含Day0奎屯，部分日可露营</td></tr>
+<tr><td>餐饮</td><td>600 元</td><td>1000 元</td><td>新疆物价较低，性价比高</td></tr>
+<tr><td>景点门票</td><td>400 元</td><td>600 元</td><td>赛里木湖+夏塔+各景区</td></tr>
+<tr><td>油费（按2人分摊）</td><td>400 元</td><td>400 元</td><td>约1800km，百公里8L</td></tr>
+<tr><td>租车（按2人分摊）</td><td>500 元</td><td>800 元</td><td>SUV约600元/天</td></tr>
+<tr><td>体验活动（马车/骑马等）</td><td>200 元</td><td>500 元</td><td>按个人选择</td></tr>
+<tr><td><strong>合计</strong></td><td><strong>约 3000 元</strong></td><td><strong>约 5100 元</strong></td><td>不含交通往返乌鲁木齐</td></tr>
+</tbody>
+</table>
+</div>
+<!-- 出发前准备清单 -->
+<div class="section-header">
+<h2>出发前准备清单</h2>
+<div class="section-line"></div>
+</div>
+<div class="checklist-section">
+<h3>📦 必备物品</h3>
+<div class="check-grid">
+<div class="check-item">身份证（景区、酒店必用）</div>
+<div class="check-item">防晒霜 SPF50+（高原必备）</div>
+<div class="check-item">防风外套（即使夏季山区）</div>
+<div class="check-item">防滑登山鞋（夏塔必须）</div>
+<div class="check-item">奥维互动地图离线包</div>
+<div class="check-item">车载充电宝 / 充电器</div>
+<div class="check-item">红景天 / 葡萄糖片</div>
+<div class="check-item">常用药品（感冒/肠胃）</div>
+<div class="check-item">现金（部分景点不刷卡）</div>
+<div class="check-item">保温水壶（山区补水）</div>
+<div class="check-item">手电筒 / 头灯</div>
+<div class="check-item">睡袋 + 防潮垫（露营）</div>
+<div class="check-item">干粮（Day5全天无餐厅）</div>
+<div class="check-item">雨衣 / 折叠伞</div>
+<div class="check-item">拖鞋（驾车长途放松）</div>
+<div class="check-item">湿纸巾 / 消毒液</div>
+</div>
+<hr class="sep" style="margin-top:20px"/>
+<h3 style="margin-top:4px">✅ 出发前预订 / 报备</h3>
+<div class="check-grid">
+<div class="check-item">赛里木湖景区门票（旺季提前网购）</div>
+<div class="check-item">特克斯住宿（旺季提前预订）</div>
+<div class="check-item">唐布拉百里画廊住宿/营地确认</div>
+<div class="check-item">八卦城无人机飞行报备（提前1天）</div>
+<div class="check-item">夏塔景区确认开放（出发前电话询问）</div>
+<div class="check-item">租车确认 SUV / 高底盘车型</div>
+<div class="check-item">下载奥维地图离线包（各景区）</div>
+<div class="check-item">查询出发周天气预报（赛里木湖、夏塔）</div>
+</div>
+</div>
+</div><!-- end container -->
+<div class="preview-append"><div class="container"><div class="section-header"><h2>补充优化建议</h2><div class="section-line"></div></div><div class="container">
+<div class="notice">
+<h3>⚠ 先说结论：新疆真正累的是“转场”，不是景点</h3>
+<p>
+    本攻略已经删除原方案中最容易翻车的部分：
+    Day6 超长返程、X779 高风险山路、强行露营、
+    夏塔结束后疲劳赶路等问题。
+    <br/><br/>
+    如果你是第一次新疆自驾，这版会比网上 90% 的攻略舒服得多。
+  </p>
+</div>
+<div class="section-title">
+<h2>整体路线</h2>
+<p>乌鲁木齐 → 奎屯 → 赛里木湖 → 霍城 → 伊宁 → 夏塔 → 昭苏 → 特克斯 → 唐布拉 → 乌鲁木齐</p>
+</div>
+<div class="timeline">
+<!-- DAY0 -->
+<div class="day">
+<div class="day-header">
+<h3>Day0｜提前出发（非常重要）</h3>
+<p>乌鲁木齐 → 奎屯</p>
+</div>
+<div class="day-body">
+<div class="route">
+      乌鲁木齐 → G30高速 → 奎屯（约300km / 3.5h）
+    </div>
+<div class="grid">
+<div class="card good">
+<h4>✔ 为什么必须提前一天走？</h4>
+<ul>
+<li>乌鲁木齐直冲赛里木湖非常累</li>
+<li>真正舒服的玩法是第二天清晨抵达赛湖</li>
+<li>新疆高速限速严格，别高估速度</li>
+<li>提前住奎屯，第二天会轻松很多</li>
+</ul>
+</div>
+<div class="card">
+<h4>🏨 住宿建议</h4>
+<ul>
+<li>奎屯市区连锁酒店即可</li>
+<li>不用追求高端</li>
+<li>重点是睡好</li>
+<li>第二天必须早起</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<!-- DAY1 -->
+<div class="day">
+<div class="day-header">
+<h3>Day1｜赛里木湖真正玩法</h3>
+<p>奎屯 → 赛里木湖 → 果子沟 → 霍城</p>
+</div>
+<div class="day-body">
+<div class="route">
+      奎屯 → 赛里木湖 → 果子沟 → 霍城
+    </div>
+<div class="grid">
+<div class="card good">
+<h4>✔ 最合理节奏</h4>
+<ul>
+<li>05:30 出发</li>
+<li>07:00 左右抵达赛里木湖</li>
+<li>顺时针游湖</li>
+<li>不要环湖“深度暴走”</li>
+<li>核心看点其实是南岸+松树头</li>
+</ul>
+</div>
+<div class="card warn">
+<h4>⚠ 真正踩雷点</h4>
+<ul>
+<li>阴天时赛里木湖颜值会暴跌</li>
+<li>湖边风非常大</li>
+<li>夏季清晨依旧很冷</li>
+<li>不要在景区里住，性价比很低</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<!-- DAY2 -->
+<div class="day">
+<div class="day-header">
+<h3>Day2｜伊宁慢生活</h3>
+<p>霍城 → 伊宁</p>
+</div>
+<div class="day-body">
+<div class="route">
+      霍城薰衣草 → 喀赞其 → 六星街 → 伊犁河
+    </div>
+<div class="grid">
+<div class="card">
+<h4>🌸 真实建议</h4>
+<ul>
+<li>薰衣草只有6月中-7月中好看</li>
+<li>非花期会非常普通</li>
+<li>喀赞其更适合慢逛</li>
+<li>六星街适合晚上去</li>
+</ul>
+</div>
+<div class="card good">
+<h4>✔ 为什么这天故意轻松？</h4>
+<ul>
+<li>后面两天会进入山区</li>
+<li>必须留体力</li>
+<li>新疆最舒服的是“慢”</li>
+<li>别天天高强度转场</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<!-- DAY3 -->
+<div class="day">
+<div class="day-header">
+<h3>Day3｜夏塔真正深度版</h3>
+<p>伊宁 → 伊昭公路 → 夏塔 → 昭苏</p>
+</div>
+<div class="day-body">
+<div class="route">
+      伊宁 → 伊昭公路 → 夏塔 → 昭苏（不赶特克斯）
+    </div>
+<div class="grid">
+<div class="card good">
+<h4>✔ 这是全程核心日</h4>
+<ul>
+<li>夏塔值得留足时间</li>
+<li>不要赶路</li>
+<li>下午4点前开始返程</li>
+<li>当天直接住昭苏最合理</li>
+</ul>
+</div>
+<div class="card warn">
+<h4>⚠ 夏塔真实情况</h4>
+<ul>
+<li>非常容易玩超时</li>
+<li>天气变化极快</li>
+<li>伊昭公路不一定开放</li>
+<li>山区晚上不要赶路</li>
+</ul>
+</div>
+</div>
+<br/>
+<div class="card">
+<h4>🥾 徒步真实建议</h4>
+<ul>
+<li>第一次来，不建议硬冲冰川深处</li>
+<li>轻徒步体验已经足够震撼</li>
+<li>真正累的是高海拔连续步行</li>
+<li>至少带2L水</li>
+<li>防晒必须做满</li>
+</ul>
+</div>
+</div>
+</div>
+<!-- DAY4 -->
+<div class="day">
+<div class="day-header">
+<h3>Day4｜轻松进入特克斯</h3>
+<p>昭苏 → 特克斯</p>
+</div>
+<div class="day-body">
+<div class="route">
+      昭苏 → 草原公路 → 特克斯
+    </div>
+<div class="grid">
+<div class="card good">
+<h4>✔ 这样安排的意义</h4>
+<ul>
+<li>彻底解决疲劳问题</li>
+<li>不用暴力赶路</li>
+<li>能真正体验特克斯氛围</li>
+<li>这天适合休整</li>
+</ul>
+</div>
+<div class="card">
+<h4>📷 推荐玩法</h4>
+<ul>
+<li>八卦城随便逛即可</li>
+<li>别过度期待“城市景观”</li>
+<li>重点是慢节奏感</li>
+<li>晚上夜市更有感觉</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<!-- DAY5 -->
+<div class="day">
+<div class="day-header">
+<h3>Day5｜放弃X779，保留真正精华</h3>
+<p>特克斯 → 唐布拉</p>
+</div>
+<div class="day-body">
+<div class="route">
+      特克斯 → 唐布拉百里画廊
+    </div>
+<div class="grid">
+<div class="card warn">
+<h4>⚠ 为什么删掉X779？</h4>
+<ul>
+<li>并不适合普通游客</li>
+<li>很多路段真的是山路</li>
+<li>部分区域无护栏</li>
+<li>雨后危险系数非常高</li>
+<li>第一次新疆自驾不建议</li>
+</ul>
+</div>
+<div class="card good">
+<h4>✔ 为什么唐布拉足够？</h4>
+<ul>
+<li>已经是顶级草原风景</li>
+<li>审美不会疲劳</li>
+<li>安全系数高很多</li>
+<li>真正适合慢慢开</li>
+</ul>
+</div>
+</div>
+<br/>
+<div class="card">
+<h4>🏨 住宿建议（重点）</h4>
+<ul>
+<li>不要强行露营</li>
+<li>除非你本来就玩户外</li>
+<li>高山夜晚会很冷</li>
+<li>住草原民宿体验更好</li>
+<li>真正舒服的是木屋和河谷民宿</li>
+</ul>
+</div>
+</div>
+</div>
+<!-- DAY6 -->
+<div class="day">
+<div class="day-header">
+<h3>Day6｜返程日</h3>
+<p>唐布拉 → 乌鲁木齐</p>
+</div>
+<div class="day-body">
+<div class="route">
+      唐布拉 → 独库北段 → 乌鲁木齐
+    </div>
+<div class="grid">
+<div class="card good">
+<h4>✔ 这是最合理的结束方式</h4>
+<ul>
+<li>删除恰西+库尔德宁硬塞行程</li>
+<li>避免连续疲劳驾驶</li>
+<li>保留独库公路体验</li>
+<li>真正能安全回程</li>
+</ul>
+</div>
+<div class="card warn">
+<h4>⚠ 新疆返程最大危险</h4>
+<ul>
+<li>觉得“还能再赶一点”</li>
+<li>山区夜间驾驶</li>
+<li>长时间高原驾驶</li>
+<li>审美疲劳后注意力下降</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 总结 -->
+<div class="section-title" style="margin-top:70px">
+<h2>这版攻略真正优化了什么？</h2>
+</div>
+<div class="grid">
+<div class="card good">
+<h4>✔ 删除的“伪深度”</h4>
+<ul>
+<li>超长返程</li>
+<li>无意义打卡</li>
+<li>高风险山路</li>
+<li>强行露营</li>
+<li>一天塞三个大景区</li>
+</ul>
+</div>
+<div class="card good">
+<h4>✔ 保留的真正精华</h4>
+<ul>
+<li>赛里木湖</li>
+<li>伊宁慢生活</li>
+<li>夏塔古道</li>
+<li>伊昭公路</li>
+<li>唐布拉草原</li>
+<li>独库北段</li>
+</ul>
+</div>
+</div>
+
+</div></div></div><div class="footer">
+<strong>伊犁河谷六日深度游攻略</strong><br/>
+  适用季节：6月下旬 – 8月 · 路线版本：夏塔古道深度版 · Day 0 缓冲版<br/>
+  出发前请再次确认各景点最新开放信息，祝旅途愉快 🏔
+</div>
+</body>
+</html>
